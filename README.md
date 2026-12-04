@@ -14,7 +14,7 @@ This site is automatically built and deployed by Netlify:
 The configuration is such that the site will be generated in
 `../aiu-portal-generated`
 
-You can build it via
+You can build it via 
 
 ```
 rmarkdown::render_site(encoding = 'UTF-8')
