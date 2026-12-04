@@ -248,3 +248,9 @@ command = "hugo --gc --minify"
   to = "https://ansperformance.eu/economics/ace/ace-handbook/ACE-Handbook.pdf"
   status = 301
   force = true
+
+[[redirects]]
+  from = "https://aiu-airport-dashboard.netlify.app/"
+  to = "/dashboard/stakeholder/airport/"
+  status = 301
+  force = true
