@@ -2,6 +2,12 @@ modal: true
 years:
   - year: 2026
     items:
+      - title: "PRC Observer #6 - Early Arrivals: A hidden operational issue"
+        date: "10 December 2026"
+        description: "The independent Performance Review Commission (PRC) explains the challenge that Early Arrivals pose to airport operations, from airspace to ground and passenger processes, some of the drivers behind them and the impact they can have."
+        url: "https://www.eurocontrol.int/publication/prc-observer-6-early-arrivals-hidden-operational-issue"
+        image: "/images/auto/pub_observer/prc-observer-6-early-arrivals-hidden-operational-issue.jpg"
+        external: true
       - title: "PRC Observer #5 - Open Data: The Foundation of Credibility"
         date: "16 February 2026"
         description: "The independent Performance Review Commission (PRC) explains how transparent and widely accepted performance measurement helps build trust and supports stakeholder engagement to improve the performance of the European air transport network."
