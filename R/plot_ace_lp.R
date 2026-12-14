@@ -26,7 +26,7 @@ plot_ACE <- ace_graph_data %>%
     textangle = -90,
     textposition = "inside",
     insidetextanchor =  "start",
-    textfont = list(color = '#FFFFFF', size = 14),
+    textfont = list(color = '#FFFFFF', size = 12),
     type = "bar",
     hoverinfo = "none",
     showlegend = F
@@ -39,7 +39,7 @@ plot_ACE <- ace_graph_data %>%
     # colors = c('#4F81BD'),
     mode = 'text',
     text = paste0("<b>",if_else(ace_graph_data$costs_per_cph_change_perc >0, "+", ""),format(round(ace_graph_data$costs_per_cph_change_perc*100,1), 1), "%","</b>"),
-    textfont = list(color = 'black', size = 14),
+    textfont = list(color = 'black', size = 12),
     type = 'scatter',  mode = 'lines',
     hoverinfo = "none",
     showlegend = F
