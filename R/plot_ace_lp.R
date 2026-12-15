@@ -17,11 +17,12 @@ ace_graph_data <- read_xlsx(
 plot_ACE <- ace_graph_data %>%
   plot_ly(
     # width = 500, 
-    height = 330,
+    height = 350,
     x = ~ year_data,
     y = ~ costs_per_cph,
     yaxis = "y1",
     marker = list(color =('#4F81BD')),
+    name = "ATM/CNS provision costs per composite flight-hour",
     text = ~ paste("  <b>",round(costs_per_cph,0),"</b>"),
     textangle = -90,
     textposition = "inside",
@@ -29,7 +30,7 @@ plot_ACE <- ace_graph_data %>%
     textfont = list(color = '#FFFFFF', size = 12),
     type = "bar",
     hoverinfo = "none",
-    showlegend = F
+    showlegend = T
   )%>%
   add_trace(
     inherit = FALSE,
@@ -98,7 +99,7 @@ plot_ACE <- ace_graph_data %>%
       showgrid = F
     ),
     bargap = 0.4,
-    legend = list(orientation = 'h', xanchor = "left", x = -0.05, y = -0.05),
+    legend = list(orientation = 'h', xanchor = "left", x = -0.05, y = -0.1),
     # hovermode = "x unified",
     uniformtext=list(minsize=10, mode='show')
   ) %>%

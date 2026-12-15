@@ -132,7 +132,7 @@ In addition to the publication of interim and final annual reports, an interacti
 
 <div class="container">
 #### [High-level summary report on preliminary ACE 2025 data (December 2026)](https://ansperformance.eu/economics/ace/ace-hlsr/)
-This report is based on the 2025 data submitted by ANSPs in July 2026. It should be noted that the data presented in this document are still preliminary and not yet fully validated. The final ACE benchmarking report will provide more detailed information on observed changes for selected performance indicators both at pan-European system level and at ANSP level.
+This report is based on the 2025 data submitted by ANSPs in July 2026. It should be noted that the data presented in this document are still preliminary and not yet fully validated. The final ACE benchmarking report will provide more detailed information on observed changes for selected performance indicators both at pan-European system level and at ANSP level. All monetary figures presented below are expressed in €2025 and percentage changes in real terms.
 
 <div class="row">
 <div class="col-md-5" >
