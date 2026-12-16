@@ -183,7 +183,7 @@ plot_ACE
 <br>
 <div class="container" >
 
-*	In 2025, economic cost-effectiveness improved due to the combination of lower unit costs of ATFM delays (-18.8%) and lower ATM/CNS provision costs per composite flight-hour (-2.8%). Despite these performance improvements, ATFM delays, which generated an estimated €3.4 billion in costs for airspace users in 2025, remained relatively high and accounted for around 30% of total ATM/CNS provision costs.
+*	In 2025, economic cost-effectiveness improved due to the combination of lower unit costs of ATFM delays (-18.8%) and lower ATM/CNS provision costs per composite flight-hour (-2.8%). Despite these performance improvements, ATFM delays, which generated an estimated €3.4 billion in costs for airspace users in 2025, remained relatively high and represented around 30% of total ATM/CNS provision costs.
 
 *	ATM/CNS provision cost-effectiveness improved significantly over the decade, with unit costs falling to their lowest level since ACE benchmarking began. Between 2024 and 2025, unit costs decreased by  2.8% as traffic growth (+4.9%) exceeded the increase in ATM/CNS provision costs (+2.0%). The improvement was driven primarily by record ATCO-hour productivity and stable support costs despite continued traffic growth.
 
