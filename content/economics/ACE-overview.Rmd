@@ -131,11 +131,11 @@ In addition to the publication of interim and final annual reports, an interacti
 </div><!-- closes container  -->
 
 <div class="container">
-#### [ACE Benchmarking Report 2026 Edition](https://www.eurocontrol.int/publication/air-traffic-management-cost-effectiveness-ace-benchmarking-report-2026-edition)
-This report is based on the 2024 data submitted by ANSPs in July 2025. It demonstrates the recovery of the Pan-European ATM system from the shock caused by the COVID-19 pandemic across several key metrics. Therefore, in addition to analysis of 2024 European ATM cost-effectiveness, it also includes a retrospective analysis of the impact of the COVID-19 pandemic on European ATM, including the measures implemented in response and lessons learned.
+#### [High-level summary report on preliminary ACE 2025 data (December 2026)](https://ansperformance.eu/economics/ace/ace-hlsr/)
+This report is based on the 2025 data submitted by ANSPs in July 2026. It should be noted that the data presented in this document are still preliminary and not yet fully validated. The final ACE benchmarking report will provide more detailed information on observed changes for selected performance indicators both at pan-European system level and at ANSP level. All monetary figures presented below are expressed in €2025 and percentage changes in real terms.
 
 <div class="row">
-<div class="col-md-6" >
+<div class="col-md-5" >
 
 <div class="d-flex justify-content-center">
 <div class="col-5 scorecard-box">
@@ -159,7 +159,7 @@ ATCO employment costs per ATCO-hour
 </div>
 
 <div class="col-5 scorecard-box" >
-<p style="font-weight: bold; font-size: 24px; margin-bottom: 0px; " >`r ATCO_prod`</p>
+<p style="font-weight: bold; font-size: 24px; margin-bottom: 0px; " >`r format(ATCO_prod, nsmall =2)`</p>
 <p style="border-bottom: solid 1px #A6A6A6; margin-left: 15px; margin-right: 15px; padding-bottom: 15px; " >(`r ATCO_prod_change_perc` vs `r (year_report-1)`)</p>
 ATCO-hour productivity
 </div>
@@ -167,7 +167,7 @@ ATCO-hour productivity
 
 </div><!-- closes col-md-6  -->
 
-<div class="col-md-6" >
+<div class="col-md-7" >
 ```{r,  echo = FALSE, eval = TRUE, message=FALSE, warning=FALSE, out.width='100%'}
 source(
   here::here("R", "plot_ace_lp.R"),
@@ -183,25 +183,13 @@ plot_ACE
 <br>
 <div class="container" >
 
-*	The ATM/CNS provision cost‑effectiveness indicator reached €469 per composite flight‑hour in 2024, the lowest level since 2002 in real terms.
+*	In 2025, economic cost-effectiveness improved due to the combination of lower unit costs of ATFM delays (-18.8%) and lower ATM/CNS provision costs per composite flight-hour (-2.8%). Despite these performance improvements, ATFM delays, which generated an estimated €3.4 billion in costs for airspace users in 2025, remained relatively high and represented around 30% of total ATM/CNS provision costs.
 
-*	2024 was marked by post‑COVID recovery, with traffic, revenues, costs and staffing levels all surpassing 2019 values at the Pan‑European system level.
+*	ATM/CNS provision cost-effectiveness improved significantly over the decade, with unit costs falling to their lowest level since ACE benchmarking began. Between 2024 and 2025, unit costs decreased by  2.8% as traffic growth (+4.9%) exceeded the increase in ATM/CNS provision costs (+2.0%). The improvement was driven primarily by record ATCO-hour productivity and stable support costs despite continued traffic growth.
 
-*	Following the temporary adjustments to staffing and the slowing of some investment programmes during the COVID‑19 crisis, 2024 showed clear signs of renewed capacity building.
+*	The increase in ATM/CNS provision costs in 2025 (+€214 million) was mainly driven by higher staff costs (+€417 million), partly compensated by reductions in all other cost categories.
 
-*	ANSPs increased recruitment and training of ATCOs, and capital expenditures rebounded sharply. These developments indicate that several ANSPs have been actively expanding their operational capability in a context of robust traffic recovery at the Pan-European system level. This is essential given the record 29.6 million minutes of ATFM delays recorded in 2024, generating an estimated €3.9 billion in costs for airspace users.
-
-*	As highlighted repeatedly in PRC reports, insufficient ATC capacity results in disproportionately higher costs for airspace users and passengers, often exceeding the cost of deploying additional ATCO resources. Moreover, given the long lead times for ATCO recruitment and training, even with corrective actions underway, significant ATC capacity constraints and staffing‑related delays may continue to affect network performance for several years.
-
-*	Regarding the lessons learned from the COVID-19 pandemic:
-
-    * The crisis exposed the challenges for ANSPs and other ANS stakeholders in making decisions amid high uncertainty on traffic recovery.
-  
-    * Bridging the revenue gap was a primary concern, with ANSPs relying heavily on cash reserves and access to loan financing. 
-  
-    * Measures containing cost and capex were also implemented, some of which, while necessary at the time, later proved to constrain recovery and capacity redeployment.
-  
-    * In contrast, greater flexibility in workforce management and operations, as well as a good level of interaction amongst local and European stakeholders, were essential in adapting to the crisis. 
+*	In 2025, Pan-European ANSPs employed a total of 55 499 staff providing ATM/CNS services, representing an increase of +2.7% compared to 2024. On average, there were 2.1 support staff for every ATCO in OPS at Pan-European system level. The largest percentage staffing increases were recorded for on-the-job trainees (+9.8%) and ab-initio trainees (+9.5%).
 
 </div>
 
@@ -322,11 +310,11 @@ Access information on individual ANSPs cost-effectiveness performance (2019-2024
 <!-- </div> -->
 
 
-<!-- <div class="card" ><a href="https://ansperformance.eu/economics/ace/ace-hlsr/" target="_blank"> -->
-<!--   <img class="card-img-top" src="/images/eco/ace-hlsr2024.png" alt="High-level Summary report on Preliminary ACE 2024 Data"> -->
-<!--   <div class="card-body"><h5 class="card-title">High-level Summary report on Preliminary ACE 2024 Data</h5></a><p class="card-text"></p> -->
-<!--   </div> -->
-<!-- </div> -->
+<div class="card" ><a href="https://ansperformance.eu/economics/ace/ace-hlsr/" target="_blank">
+  <img class="card-img-top" src="/images/eco/ace-hlsr2025.png" alt="High-level Summary report on Preliminary ACE 2025 Data">
+  <div class="card-body"><h5 class="card-title">High-level Summary report on Preliminary ACE 2025 Data</h5></a><p class="card-text"></p>
+  </div>
+</div>
 
 
 <!-- <div class="card" ><a href="https://www.eurocontrol.int/publication/atm-cost-effectiveness-ace-first-look-ansps-2024-data" target="_blank"> -->

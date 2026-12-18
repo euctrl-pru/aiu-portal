@@ -11,6 +11,7 @@ slug: planning-taxi-times
 <p>These taxi times are calculated using the airline reported actual off-block time (AOBT), actual take-off time (ATOT), actual landing time (ALDT) and actual in-block time (AIBT) providing the aviation community with seasonal benchmark values.
 Furthermore for additional granularity, taxi-out times by wake turbulence category are also offered for a number of airports.
 See the <a href="https://www.eurocontrol.int/publication/eurocontrol-specification-aodf" target="_blank">EUROCONTROL Specification for Operational ANS Performance Monitoring - Air Transport Operator Data Flow (AODF)</a> for a full description and overview of operational data items (incl. AOBT, ATOT, ALDT &amp; AIBT) collected from airlines.</p>
+<p>Each file covers one IATA season, named in its sheet names (e.g. “Taxi-In (TXI) IATA Summer 2026”). The IATA summer season covers 31 weeks starting the last Sunday of March; the IATA winter season covers 21 weeks starting the last Sunday of October.</p>
 </div>
 <div id="column-naming-and-types" class="section level2">
 <h2>Column naming and types</h2>
@@ -33,76 +34,69 @@ See the <a href="https://www.eurocontrol.int/publication/eurocontrol-specificati
 </thead>
 <tbody>
 <tr class="odd">
-<td>IATA Season</td>
-<td>AIU/CODA</td>
-<td>IATA Season</td>
-<td>S for summer covering 31 weeks starting the last Sunday of March. W for winter covering 21 weeks starting the last Sunday of October. The suffix is composed of the last two digits of the year in which the IATA season started. e.g. S21: IATA summer season covering 28 March 2021 - 30 October 2021. W20: IATA winter season covering 25 October 2020 - 27 March 2021.</td>
-<td>S21</td>
-</tr>
-<tr class="even">
 <td>ICAO</td>
 <td>Network Manager</td>
 <td>ICAO</td>
 <td>ICAO 4-letter airport designator</td>
 <td>EGLL</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>IATA</td>
 <td>Network Manager</td>
 <td>IATA</td>
 <td>IATA 3-letter airport designator</td>
 <td>LHR</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Airport Name</td>
 <td>Network Manager</td>
 <td>Airport Name</td>
 <td>Airport name</td>
 <td>LONDON/HEATHROW</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Wake Turbulence Category</td>
 <td>Network Manager</td>
 <td>Wake Turbulence Category</td>
 <td>Wake turbulence category</td>
 <td>M</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Mean TXI (Mins)</td>
 <td>AIU/CODA</td>
 <td>Mean TXI (Mins)</td>
 <td>The mean taxi-in time in minutes of the observed flights.</td>
 <td>5,3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Mean TXO (Mins)</td>
 <td>AIU/CODA</td>
 <td>Mean TXO (Mins)</td>
 <td>The mean taxi-in time in minutes of the observed flights.</td>
 <td>7,6</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Standard Deviation</td>
 <td>AIU/CODA</td>
 <td>Standard Deviation</td>
 <td>The Standard Deviation in minutes of the observed taxi-times.</td>
 <td>4,7</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>10th Pctl</td>
 <td>AIU/CODA</td>
 <td>10th Pctl</td>
 <td>The 10th percentile in minutes of the observed taxi-times.</td>
 <td>4</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Median</td>
 <td>AIU/CODA</td>
 <td>Median</td>
 <td>The median in minutes of the observed taxi-times.</td>
 <td>7</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>90th Pctl</td>
 <td>AIU/CODA</td>
 <td>90th Pctl</td>

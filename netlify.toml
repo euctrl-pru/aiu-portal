@@ -51,154 +51,154 @@ command = "hugo --gc --minify"
 [[redirects]]
   from = "/nvctr/*"
   to = "https://nvctr.ansperformance.eu/:splat"
-  status = 301
+  status = 200
   
 [[redirects]]
   from = "/definition/eurocontrol_area.html"
   to = "/definition/eurocontrol-area/"
-  status = 301
+  status = 200
 
 [[redirects]]
   from = "/definition/atfm_delay_codes.html"
   to = "/definition/atfm-delay-codes/"
-  status = 301
+  status = 200
 
 [[redirects]]
   from = "/definition/atfm_delay.html"
   to = "/definition/atfm-delay/"
-  status = 301
+  status = 200
 
 [[redirects]]
   from = "/definition/additional_asma_time.html"
   to = "/definition/additional-asma-time/"
-  status = 301
+  status = 200
 
 [[redirects]]
   from = "/definition/atfm_slot_adherence.html"
   to = "/definition/atfm-slot-adherence/"
-  status = 301
+  status = 200
 
 [[redirects]]
   from = "/definition/additional_taxi-out_time.html"
   to = "/definition/additional-taxi-out-time/"
-  status = 301
+  status = 200
 
 [[redirects]]
   from = "/definition/atc_pre-departure_delay.html"
   to = "/definition/atc-pre-departure-delay/"
-  status = 301
+  status = 200
 
 [[redirects]]
   from = "/definition/composite_flight_hour.html"
   to = "/definition/composite-flight-hour/"
-  status = 301
+  status = 200
 
 [[redirects]]
   from = "/global/brazil/bra-eur-2019/*"
   to = "https://euctrl-pru.github.io/international-BRA-EUR/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/global/brazil/bra-eur/*"
   to = "https://euctrl-pru.github.io/international-BRA-EUR-2022/:splat"
-  status = 301
+  status = 200
   force = true
   
 [[redirects]]
   from = "/global/brazil/bra-eur-2023/*"
   to = "https://euctrl-pru.github.io/international-BRA-EUR-2023/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/global/brazil/bra-eur-2024/*"
   to = "https://euctrl-pru.github.io/international-BRA-EUR-2025/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/global/brazil/bra-eur-2025/*"
   to = "https://euctrl-pru.github.io/international-BRA-EUR-2026/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/economics/ace/ace-hlsr/*"
   to = "https://ace-hlsr.netlify.app/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/economics/ace/ace-handbook/*"
   to = "https://ace-handbook.netlify.app/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/economics/cba/standard-inputs/latest/*"
   to = "https://standard-inputs.netlify.app/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/economics/cba/standard-inputs/v9.0.1/*"
   to = "https://permanent-release-v9-0-1--standard-inputs.netlify.app/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/economics/cba/standard-inputs/v9.0.2/*"
   to = "https://permanent-release-v9-0-2--standard-inputs.netlify.app/:splat"
-  status = 301
+  status = 200
   force = true
   
 [[redirects]]
   from = "/economics/cba/standard-inputs/v9.0.3/*"
   to = "https://permanent-release-v9-0-3--standard-inputs.netlify.app/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/economics/cba/standard-inputs/v10.0.0/*"
   to = "https://permanent-release-v10-0-0--standard-inputs.netlify.app/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/economics/cba/standard-inputs/v10.0.1/*"
   to = "https://permanent-release-v10-0-1--standard-inputs.netlify.app/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/economics/cba/standard-inputs/chapters/*"
   to = "/economics/cba/standard-inputs/latest/chapters/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/economics/cba/standard-inputs/"
   to = "/economics/cba/standard-inputs/latest/"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/dashboard/stakeholder/airport/db/*"
   to = "https://aiu-airport-dashboard.netlify.app/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/covid/acft_ground/"
   to = "/dashboard/stakeholder/airport/acft_ground/"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/data/download/*"
   to = "https://www.eurocontrol.int/performance/data/download/:splat"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
@@ -222,35 +222,35 @@ command = "hugo --gc --minify"
 [[redirects]]
   from = "/methodology/ATFM_delay_calculation.html"
   to = "/methodology/atfm-delay-calculation/"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/methodology/cd_vertical_flight_efficiency_pi.html"
   to = "/methodology/cd-vertical-flight-efficiency-pi.html"
-  status = 301
+  status = 200
   force = true
   
 [[redirects]]
   from = "/traffic/punctuality/"
   to = "/punctuality/"
-  status = 301
+  status = 200
   force = true
   
 [[redirects]]
   from = "/punctuality/punctuality/"
   to = "/punctuality/"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "/library/ace/ace-handbook-june-2023-edition.pdf"
   to = "https://ansperformance.eu/economics/ace/ace-handbook/ACE-Handbook.pdf"
-  status = 301
+  status = 200
   force = true
 
 [[redirects]]
   from = "https://aiu-airport-dashboard.netlify.app/"
   to = "/dashboard/stakeholder/airport/"
-  status = 301
+  status = 200
   force = true

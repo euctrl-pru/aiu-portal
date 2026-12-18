@@ -413,16 +413,16 @@ fullpage: true
 
           <div class="carousel-item active">
               <div class="card border-0 rounded">
-              <a href="https://www.eurocontrol.int/publication/how-north-africa-has-become-europes-largest-regional-aviation-flow-2026" target="_blank">
-                <img src="/images/landing/2026-11-16_AT13.png"
+              <a href="https://www.eurocontrol.int/publication/high-level-summary-report-preliminary-ace-2025-data" target="_blank">
+                <img src="/images/landing/ace-hlsr-2026.png"
                   style="border-top-left-radius: 1rem; border-top-right-radius: 1rem; width: 100%;"
-                  alt="Published: Aviation Trends #13 - Traffic between Europe and North Africa">
+                  alt="Published: High-level Summary Report on Preliminary ACE 2025 Data">
                 <div style="padding: 1rem;">
-                  <h5><a href="https://www.eurocontrol.int/publication/how-north-africa-has-become-europes-largest-regional-aviation-flow-2026" target="_blank">Published: Aviation Trends #13 - Traffic between Europe and North Africa</a></h5>
-                  <small>Air traffic between Europe and North Africa has grown faster than any other regional flow since 2019, with North Africa set to finish the year as Europe's largest regional aviation flow. This Aviation Trends paper examines the historical evolution of this flow, the main factors influencing its growth, and the outlook for the coming years.</small>
+                  <h5><a href="https://www.eurocontrol.int/publication/high-level-summary-report-preliminary-ace-2025-data" target="_blank">Published: High-level Summary Report on Preliminary ACE 2025 Data</a></h5>
+                  <small>This document provides a first insight into the level of 2025 cost-effectiveness performance both for the pan-European system and for individual air navigation service providers (ANSPs), before the release of the final ATM Cost-Effectiveness (ACE) Benchmarking Report, which is planned for the end of May 2027.</small>
                 </div>
                 <div class="card-footer pt-0">
-                  <a href="https://www.eurocontrol.int/publication/how-north-africa-has-become-europes-largest-regional-aviation-flow-2026" class="card-link" target="_blank">Read more</a> <i class="ml-2 fas fa-arrow-right"></i>
+                  <a href="https://www.eurocontrol.int/publication/high-level-summary-report-preliminary-ace-2025-data" class="card-link" target="_blank">Read more</a> <i class="ml-2 fas fa-arrow-right"></i>
                 </div>
               </div>
             </div> 
@@ -430,16 +430,16 @@ fullpage: true
             
           <div class="carousel-item">
               <div class="card border-0 rounded">
-              <a href="https://www.eurocontrol.int/publication/eurocontrol-data-snapshot-62-impact-eus-digital-entry-exit-system-ees" target="_blank">
-                <img src="/images/landing/2026-10-30_DS62.png"
+              <a href="https://www.eurocontrol.int/publication/prc-observer-6-early-arrivals-hidden-operational-issue" target="_blank">
+                <img src="/images/landing/prc_observer6.png"
                   style="border-top-left-radius: 1rem; border-top-right-radius: 1rem; width: 100%;"
-                  alt="Data Snapshot #62 on seasonality">
+                  alt="Published: PRC Observer #6 – Early Arrivals: A hidden operational issue">
                 <div style="padding: 1rem;">
-                  <h5><a href="https://www.eurocontrol.int/publication/eurocontrol-data-snapshot-62-impact-eus-digital-entry-exit-system-ees" target="_blank">Published: Data Snapshot #62 on the impact of the EU's digital Entry-Exit System (EES)</a></h5>
-                  <small>Data snapshot #62 analyses the impact of the EU's digital Entry-Exit System (EES) for registering non-EU visitors on short stays into the Schengen area.</small>
+                  <h5><a href="https://www.eurocontrol.int/publication/prc-observer-6-early-arrivals-hidden-operational-issue" target="_blank">Published: PRC Observer #6 – Early Arrivals: A hidden operational issue</a></h5>
+                  <small>The independent Performance Review Commission (PRC) explains the challenge that Early Arrivals pose to airport operations, from airspace to ground and passenger processes, some of the drivers behind them and the impact they can have.</small>
                 </div>
                 <div class="card-footer pt-0">
-                  <a href="https://www.eurocontrol.int/publication/eurocontrol-data-snapshot-62-impact-eus-digital-entry-exit-system-ees" class="card-link" target="_blank">Read more</a> <i class="ml-2 fas fa-arrow-right"></i>
+                  <a href="https://www.eurocontrol.int/publication/prc-observer-6-early-arrivals-hidden-operational-issue" class="card-link" target="_blank">Read more</a> <i class="ml-2 fas fa-arrow-right"></i>
                 </div>
               </div>
             </div>
@@ -447,41 +447,53 @@ fullpage: true
             
             <div class="carousel-item">
               <div class="card border-0 rounded">
-              <a href="https://www.eurocontrol.int/publication/eurocontrol-forecast-2026-2032" target="_blank">
-                <img src="/images/landing/2026-10-21_MT_forecast_update.png"
+              <a href="https://ansperformance.eu/dashboard/stakeholder/airport/airport_dashboard" target="_blank">
+                <img src="/images/landing/airport_dashboard.png"
                   style="border-top-left-radius: 1rem; border-top-right-radius: 1rem; width: 100%;"
-                  alt="EUROCONTROL Forecast 2026-2032">
+                  alt="Updated: We’ve just given our Airport Performance Dashboard a makeover!">
                 <div style="padding: 1rem;">
-                  <h5><a href="https://www.eurocontrol.int/publication/eurocontrol-forecast-2026-2032" target="_blank">Published: EUROCONTROL Forecast 2026-2032</a></h5>
+                  <h5><a href="https://ansperformance.eu/dashboard/stakeholder/airport/airport_dashboard" target="_blank">Updated: We’ve just given our Airport Performance Dashboard a makeover!</a></h5>
                   <small>This Seven-Year Forecast (Autumn 2026) replaces the Spring 2026 forecast and incorporates the latest observed traffic trends and route patterns up to September 2026, together with updated economic forecasts from Oxford Economics (August 2026), revised airport capacity assumptions and recent geopolitical developments.</small>
                 </div>
                 <div class="card-footer pt-0">
-                  <a href="https://www.eurocontrol.int/publication/eurocontrol-forecast-2026-2032" class="card-link" target="_blank">Read more</a> <i class="ml-2 fas fa-arrow-right"></i>
+                  <a href="https://ansperformance.eu/dashboard/stakeholder/airport/airport_dashboard" class="card-link" target="_blank">Read more</a> <i class="ml-2 fas fa-arrow-right"></i>
                 </div>
               </div>
             </div>
           
+          
             <div class="carousel-item">
               <div class="card border-0 rounded">
-              <a href="https://ansperformance.eu/study/data-challenge/dc2026/" target="_blank">
-                <img src="/images/landing/2026-09-07_prc_data_challenge.png"
+              <a href="https://www.eurocontrol.int/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report" target="_blank">
+                <img src="/images/landing/easa-g2g_2.png"
                   style="border-top-left-radius: 1rem; border-top-right-radius: 1rem; width: 100%;"
-                  alt="PRC Data Challenge 2026 Winners">
+                  alt="EASA and EUROCONTROL updated assessment of gate-to-gate CO2 emissions">
                 <div style="padding: 1rem;">
-                  <h5><a href="https://ansperformance.eu/study/data-challenge/dc2026/" target="_blank">PRC Data Challenge 2026 Winners!</a></h5><small>Congratulations to <a href="https://www.linkedin.com/in/aryamanchawla/" target="_blank">
-    Aryaman Chawla</a> (team charming-eel), winner of the 2026 PRC Challenge! The runners-up, <a href="https://www.linkedin.com/in/luis-melzer-7787513a0/" target="_blank">
-    Luis Melzer</a> (team zesty-puzzle) and <a href="https://www.linkedin.com/in/mattmotoki/" target="_blank">
-    Matthew Motoki</a> (team youthful-giraffe), also delivered great performances. With 510 registrations, 96 teams submitting projects and 56 finalists, we would like to congratulate everyone who took part.
-Stay tuned for the 2027 Challenge!</small>
+                  <h5><a href="https://www.eurocontrol.int/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report" target="_blank">EASA and EUROCONTROL updated assessment of gate-to-gate CO2 emissions</a></h5>
+                  <small>EUROCONTROL and EASA have further validated their gate-to-gate CO₂ emissions estimation methodology. Our updated report confirms its high accuracy across over 14,000 flights, strengthening aviation emissions monitoring.</small>
                 </div>
                 <div class="card-footer pt-0">
-                  <a href="https://ansperformance.eu/study/data-challenge/dc2026/" class="card-link" target="_blank">Read more</a> <i class="ml-2 fas fa-arrow-right"></i>
+                  <a href="https://www.eurocontrol.int/news/easa-and-eurocontrol-publish-updated-assessment-gate-gate-co2-emissions-joint-report" class="card-link" target="_blank">Read more</a> <i class="ml-2 fas fa-arrow-right"></i>
                 </div>
               </div>
             </div>
 
 
-
+            <div class="carousel-item">
+              <div class="card border-0 rounded">
+              <a href="https://www.opdi.aero" target="_blank">
+                <img src="/images/landing/opdi-v2-open-data.png"
+                  style="border-top-left-radius: 1rem; border-top-right-radius: 1rem; width: 100%;"
+                  alt="OPDI v2.0.0: Worldwide open flight data!">
+                <div style="padding: 1rem;">
+                  <h5><a href="https://www.opdi.aero" target="_blank">OPDI v2.0.0: Worldwide open flight data!</a></h5>
+                  <small>The second release of the Open Performance Data Initiative (OPDI), an initiative by the independent Performance Review Commission of EUROCONTROL, extends the open flight list and flight events from Europe to the whole world. For downloading the data, follow the instructions on opdi.aero!</small>
+                </div>
+                <div class="card-footer pt-0">
+                  <a href="https://www.opdi.aero" class="card-link" target="_blank">Read more</a> <i class="ml-2 fas fa-arrow-right"></i>
+                </div>
+              </div>
+            </div>
             
 
 
@@ -531,7 +543,7 @@ Stay tuned for the 2027 Challenge!</small>
                 </a>
                 <div style="padding: 1rem;">
                   <h5><a href="/data/" target="_blank">Performance Data Update</a></h5>
-                  <small>October 2026 data available for download now!</small>
+                  <small>November 2026 data available for download now!</small>
                 </div>
                 <div class="card-footer pt-0">
                   <a href="/data/" class="card-link" target="_blank">Read more</a> <i
