@@ -1,6 +1,12 @@
 years:
   - year: 2026
     items:
+      - title: "Taxi times - Summer 2026"
+        date: "15 December 2026"
+        description: "Taxi time statistics at European airports."
+        url: "https://www.eurocontrol.int/publication/taxi-times-summer-2026"
+        image: "/images/auto/pub_coda_taxi/taxi-times-summer-2026.png"
+        external: true
       - title: "Taxi times - Winter 2025-2026"
         date: "20 May 2026"
         description: "Taxi time statistics at European airports."
