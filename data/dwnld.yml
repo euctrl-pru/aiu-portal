@@ -59,8 +59,7 @@ tx_in_beg: Jan 2018
 tx_in_end: Nov 2026 # UPDATE MONTHLY (M-1) - One month delay
 
 ## Taxi-time planning values
-tx_std_beg: S 2014
-tx_std_end: S 2022
+tx_std: S 2026 # single IATA season per file
 
 # ATC pre-departure delays
 atc_pre_beg: Jan 2016
