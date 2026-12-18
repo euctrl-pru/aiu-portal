@@ -33,7 +33,7 @@ The economics dashboards page provides an overview of the economic aspects of pa
 
       <div class="carousel-item active">
         <div class="card bg-light border-0">
-          <a href="https://ansperformance.eu/economics/ace/ace-hlsr/">
+          <a href="/economics/ace/ace-hlsr/">
             <img class="card-img-top" src="/images/landing/2026-12-18_ace-hlsr.png" alt="">
             <div class="card-body">
               <h5 class="card-title">High-level Summary report on Preliminary ACE 2025 Data</h5>
