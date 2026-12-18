@@ -171,3 +171,66 @@ def test_fetch_image_rejects_oversize_body(monkeypatch):
     _patch_get(monkeypatch, FakeResponse(body=b"x" * 101))
     with pytest.raises(ValueError):
         ec.fetch_image(IMG)
+
+
+def test_parse_publication_heading_and_products():
+    eao = ec.parse_publication(fixture("pub_eao_2026_w41.html"), URL_W41)
+    assert eao.heading == "EUROCONTROL European Aviation Overview 2026 - Week 41"
+    assert eao.products == frozenset({"1249"})
+    flad = ec.parse_publication(fixture("pub_flad_sep_2026.html"), "u")
+    assert flad.heading == "All-causes delay to air transport in Europe for September 2026"
+    assert flad.products == frozenset({"805"})
+
+
+def test_publication_without_heading_or_product():
+    p = ec.parse_publication('<time datetime="2026-01-05T12:00:00Z" class="datetime">x</time>', "u")
+    assert p.heading == "" and p.products == frozenset()
+
+
+SITEMAP_INDEX = """<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+ <sitemap><loc>https://www.eurocontrol.int/sitemap.xml?page=1</loc><lastmod>2026-12-17T22:50:02+01:00</lastmod></sitemap>
+ <sitemap><loc>https://www.eurocontrol.int/sitemap.xml?page=2</loc></sitemap>
+</sitemapindex>"""
+
+SITEMAP_URLSET = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+ <url><loc>https://www.eurocontrol.int/publication/a</loc><lastmod>2026-12-17T11:06:26+01:00</lastmod>
+  <changefreq>daily</changefreq></url>
+ <url><loc>https://www.eurocontrol.int/news/b</loc></url>
+</urlset>"""
+
+
+def test_parse_sitemap_index():
+    assert ec.parse_sitemap(SITEMAP_INDEX) == (
+        ["https://www.eurocontrol.int/sitemap.xml?page=1", "https://www.eurocontrol.int/sitemap.xml?page=2"], [])
+
+
+def test_parse_sitemap_urlset():
+    children, entries = ec.parse_sitemap(SITEMAP_URLSET)
+    assert children == []
+    assert entries[0].url == "https://www.eurocontrol.int/publication/a"
+    assert entries[0].lastmod.date() == date(2026, 12, 17)
+    assert entries[1] == ec.SitemapEntry("https://www.eurocontrol.int/news/b", None)
+
+
+def test_parse_sitemap_rejects_other_documents():
+    with pytest.raises(ec.ListingParseError):
+        ec.parse_sitemap("<html><body>Just a moment...</body></html>")
+
+
+class ChallengeResponse(FakeResponse):
+    def __init__(self):
+        super().__init__("text/html")
+        self.headers["cf-mitigated"] = "challenge"
+        self.status_code = 403
+
+    def raise_for_status(self):
+        raise ec.requests.HTTPError("403 Client Error: Forbidden")
+
+
+def test_cloudflare_challenge_fails_fast_with_clear_error(monkeypatch):
+    seen = _patch_get(monkeypatch, ChallengeResponse(), FakeResponse())
+    with pytest.raises(ec.ChallengeError, match="Cloudflare"):
+        ec.fetch("https://www.eurocontrol.int/library/search")
+    assert len(seen) == 1  # no retries: a challenge does not go away by asking again

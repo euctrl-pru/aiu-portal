@@ -1,4 +1,4 @@
-"""CLI: python -m scripts.pubsync [--dry-run] [--max-new N] [--summary PATH]"""
+"""CLI: python -m scripts.pubsync [--dry-run] [--max-new N] [--summary PATH] [--source sitemap|library]"""
 import argparse
 import sys
 from pathlib import Path
@@ -34,12 +34,18 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="report only, write nothing")
     ap.add_argument("--max-new", type=int, default=5)
     ap.add_argument("--summary", type=Path, help="write a Markdown summary to this path")
+    ap.add_argument("--source", choices=["sitemap", "library"], default="sitemap",
+                    help="where to find publications: sitemap.xml plus each recent publication page "
+                         "(default), or the library search (blocked by a Cloudflare challenge)")
     args = ap.parse_args(argv)
 
-    results = sync.run(sync.REPO_ROOT, dry_run=args.dry_run, max_new=args.max_new)
+    fetch = sync.memoized(eurocontrol.fetch)
+    listing = sync.make_listing(fetch, args.source)  # shared, so the site is crawled once
+    results = sync.run(sync.REPO_ROOT, fetch=fetch, listing=listing,
+                       dry_run=args.dry_run, max_new=args.max_new)
     unmatched, unmatched_error = [], None
     try:
-        unmatched = sync.report_unmatched(eurocontrol.fetch)
+        unmatched = sync.report_unmatched(listing)
     except Exception as e:
         unmatched_error = f"{type(e).__name__}: {e}"
 

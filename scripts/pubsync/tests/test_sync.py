@@ -1,5 +1,6 @@
 import difflib
 import shutil
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -78,6 +79,7 @@ def _flad_titles(repo):
 
 def run(repo, **kw):
     kw.setdefault("fetch", make_fetch())
+    kw.setdefault("listing", sync.library_listing(kw["fetch"]))
     kw.setdefault("only", ONLY)
     kw.setdefault("fetch_image", fake_image)
     return sync.run(repo, **kw)
@@ -186,14 +188,13 @@ def test_dry_run_writes_nothing(tmp_repo):
 
 def test_each_listing_fetched_once(tmp_repo):
     calls = []
-    sync.run(tmp_repo, fetch=make_fetch(calls=calls), only={"pub_coda_flad", "pub_coda_digest"},
-             fetch_image=fake_image)
+    run(tmp_repo, fetch=make_fetch(calls=calls), only={"pub_coda_flad", "pub_coda_digest"})
     listing = eurocontrol.listing_url("product:805")
     assert calls.count(listing) == 1
 
 
 def test_unmatched_statfor_reported(tmp_repo):
-    unmatched = sync.report_unmatched(make_fetch(), tmp_repo)
+    unmatched = sync.report_unmatched(sync.library_listing(make_fetch()), tmp_repo)
     assert "https://www.eurocontrol.int/publication/eurocontrol-forecast-update-2026-2032" in {
         e.url for e in unmatched}
 
@@ -343,3 +344,102 @@ def test_image_extension_follows_content_type(tmp_repo, ext):
                   if i["url"] == new.item["url"])
     assert stored["image"] == new.item["image"]
     assert r.notes == []
+
+
+# Discovery through sitemap.xml (the default since /library is behind a Cloudflare challenge).
+
+TODAY = date(2026, 10, 28)
+EAO_W41 = "https://www.eurocontrol.int/publication/eurocontrol-european-aviation-overview-2026-week-41"
+FLAD_SEP = "https://www.eurocontrol.int/publication/all-causes-delay-air-transport-europe-september-2026"
+OLD_EDIT = "https://www.eurocontrol.int/publication/all-causes-delay-air-transport-europe-january-2019"
+
+
+def _urlset(*rows):
+    urls = "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>"
+                   for u, m in rows)
+    return f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
+
+
+SITEMAP = {
+    eurocontrol.SITEMAP_URL: '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                             f"<sitemap><loc>{eurocontrol.SITEMAP_URL}?page=1</loc></sitemap>"
+                             f"<sitemap><loc>{eurocontrol.SITEMAP_URL}?page=2</loc></sitemap></sitemapindex>",
+    f"{eurocontrol.SITEMAP_URL}?page=1": _urlset(
+        (EAO_W41, "2026-10-15T10:00:00+02:00"),
+        (FLAD_SEP, "2026-10-26T09:00:00+01:00"),
+        ("https://www.eurocontrol.int/publication/too-old", "2026-01-02T09:00:00+01:00"),
+        ("https://www.eurocontrol.int/news/recent", "2026-10-27T09:00:00+01:00"),
+        ("https://www.eurocontrol.int/publication/no-lastmod", None),
+    ),
+    # Re-edited recently, but published long ago (the FLAD fixture page stands in, re-dated below).
+    f"{eurocontrol.SITEMAP_URL}?page=2": _urlset((OLD_EDIT, "2026-10-20T09:00:00+02:00")),
+}
+
+
+def site_fetch(calls=None, overrides=None):
+    pages = {**SITEMAP, **(overrides or {})}
+
+    def fetch(url):
+        if calls is not None:
+            calls.append(url)
+        if url in pages:
+            return pages[url]
+        if url == OLD_EDIT:
+            return _fx("pub_flad_sep_2026.html").replace("2026-10-26T", "2019-02-26T")
+        if url in (EAO_W41, FLAD_SEP):
+            return _fx("pub_eao_2026_w41.html" if url == EAO_W41 else "pub_flad_sep_2026.html")
+        raise AssertionError(f"unexpected fetch {url}")
+
+    return fetch
+
+
+def test_sitemap_listing_groups_recent_publications_by_product():
+    calls = []
+    listing = sync.sitemap_listing(site_fetch(calls), today=TODAY)
+    assert listing("product:1249") == [eurocontrol.ListingEntry(
+        EAO_W41, "EUROCONTROL European Aviation Overview 2026 - Week 41")]
+    assert [e.url for e in listing("product:805")] == [FLAD_SEP]  # not the 2019 page edited lately
+    assert listing("product:1245") == []
+    assert listing("keywords:european aviation OVERVIEW")[0].url == EAO_W41
+    # Only recently modified publication pages are fetched, and the whole site only once.
+    assert sorted(set(calls)) == sorted(calls)
+    assert not any(u.endswith(("/too-old", "/recent", "/no-lastmod")) for u in calls)
+
+
+def test_sitemap_listing_newest_first():
+    listing = sync.sitemap_listing(site_fetch(), today=TODAY)
+    both = [e.url for s in ("product:805", "product:1249") for e in listing(s)]
+    assert both == [FLAD_SEP, EAO_W41]
+    # Same product: still newest first.
+    fetch = site_fetch()
+    listing = sync.sitemap_listing(lambda u: fetch(u).replace("product%3A1249", "product%3A805"),
+                                   today=TODAY)
+    assert [e.url for e in listing("product:805")] == [FLAD_SEP, EAO_W41]
+
+
+def test_sitemap_without_recent_publications_is_an_error():
+    with pytest.raises(eurocontrol.ListingParseError, match="no publications"):
+        sync.sitemap_listing(site_fetch(), today=date(2027, 6, 1))
+
+
+def test_run_discovers_through_sitemap_by_default(tmp_repo, monkeypatch):
+    monkeypatch.setattr(sync, "date", type("D", (), {"today": staticmethod(lambda: TODAY)}))
+    _eao_missing_one(tmp_repo)
+    results = {r.key: r for r in sync.run(tmp_repo, fetch=site_fetch(), only=ONLY, fetch_image=fake_image)}
+    assert [n.item["url"] for n in results["pub_eao"].added] == [EAO_W41]
+    assert results["pub_eao"].error is None and results["pub_coda_flad"].error is None
+
+
+def test_discovery_failure_is_reported_for_every_series(tmp_repo):
+    def blocked(url):
+        raise eurocontrol.ChallengeError(f"blocked by a Cloudflare bot challenge: {url}")
+
+    results = sync.run(tmp_repo, fetch=blocked, only=ONLY, fetch_image=fake_image)
+    assert {r.key for r in results} == ONLY
+    assert all("Cloudflare" in r.error and not r.added for r in results)
+
+
+def test_empty_listing_is_not_drift(tmp_repo):
+    # A yearly series often has nothing in the recent window; that is not changed wording.
+    r = run(tmp_repo, listing=lambda source: [], only={"pub_ace"})[0]
+    assert r.added == [] and r.error is None

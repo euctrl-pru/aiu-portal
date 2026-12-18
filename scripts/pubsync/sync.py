@@ -3,6 +3,7 @@ import html
 import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
+from datetime import date, timedelta
 from pathlib import Path
 
 from . import eurocontrol, store
@@ -12,6 +13,10 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 STATFOR_FILES = ["pub_statfor_2year", "pub_statfor_forecast7", "pub_statfor_outlook", "pub_statfor_update"]
 STATFOR_SOURCE = "product:801"
 SLUG_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,150}")
+RECENT_DAYS = 60  # how far back sitemap discovery looks; covers weeks of missed runs
+
+# A listing gives a source's ("product:805", "keywords:PRC Observer") publications, newest first.
+Listing = Callable[[str], list[eurocontrol.ListingEntry]]
 
 
 @dataclass
@@ -35,14 +40,79 @@ def _slug(url: str) -> str:
     return url.rstrip("/").rsplit("/", 1)[-1]
 
 
+def library_listing(fetch: Callable[[str], str]) -> Listing:
+    """Listings from the site's library search (behind a Cloudflare challenge since Dec 2026)."""
+    return lambda source: eurocontrol.parse_listing(fetch(eurocontrol.listing_url(source)))
+
+
+def sitemap_listing(fetch: Callable[[str], str], today: date | None = None,
+                    days: int = RECENT_DAYS) -> Listing:
+    """Listings rebuilt from sitemap.xml and the publication pages themselves.
+
+    Every publication page modified in the last `days` days is fetched once; those published
+    in that window are grouped by their "Product type" links (product sources) or by their
+    heading (keyword sources).
+    """
+    since = (today or date.today()) - timedelta(days=days)
+    children, entries = eurocontrol.parse_sitemap(fetch(eurocontrol.SITEMAP_URL))
+    for child in children:
+        if not eurocontrol.is_site_url(child):
+            raise ValueError(f"refusing sitemap outside the site: {child}")
+        entries += eurocontrol.parse_sitemap(fetch(child))[1]
+    pubs: dict[str, eurocontrol.Publication] = {}
+    for entry in entries:
+        url = eurocontrol.normalize_url(entry.url)
+        if (not url.startswith(f"{eurocontrol.BASE}/publication/") or url in pubs
+                or entry.lastmod is None or entry.lastmod.date() < since):
+            continue
+        pub = eurocontrol.parse_publication(fetch(url), url)
+        if pub.published >= since and pub.heading:
+            pubs[url] = pub
+    if not pubs:
+        raise eurocontrol.ListingParseError(
+            f"no publications from the last {days} days found via {eurocontrol.SITEMAP_URL}")
+    newest_first = sorted(pubs.values(), key=lambda p: (p.published, p.url), reverse=True)
+
+    def listing(source: str) -> list[eurocontrol.ListingEntry]:
+        kind, _, value = source.partition(":")
+        if kind == "product":
+            hits = [p for p in newest_first if value in p.products]
+        elif kind == "keywords":
+            hits = [p for p in newest_first if value.casefold() in p.heading.casefold()]
+        else:
+            raise ValueError(f"unknown source: {source!r}")
+        return [eurocontrol.ListingEntry(p.url, p.heading) for p in hits]
+
+    return listing
+
+
+def make_listing(fetch: Callable[[str], str], source: str = "sitemap") -> Listing:
+    """The listing for `source` ("sitemap" or "library"), built on first use and memoized."""
+    build = {"sitemap": sitemap_listing, "library": library_listing}[source]
+    built: list = []
+
+    def listing(src: str) -> list[eurocontrol.ListingEntry]:
+        if not built:
+            try:
+                built.append(memoized(build(fetch)))
+            except Exception as e:
+                built.append(e)
+        if isinstance(built[0], Exception):
+            raise built[0]
+        return built[0](src)
+
+    return listing
+
+
 def find_new(series: Series | Sequence[Series], data, fetch: Callable[[str], str],
-             max_new: int = 5) -> SeriesResult:
+             max_new: int = 5, listing: Listing | None = None) -> SeriesResult:
     """New publications for one data file, oldest first.
 
     `series` may be several rows sharing a key; for each listing entry every
     row is tried and the first whose include pattern matches wins.
     """
     rows = [series] if isinstance(series, Series) else list(series)
+    listing = listing or library_listing(fetch)
     key = rows[0].key
     known = store.known_urls(data)
     titles = [str(i["title"]) for g in data["years"] for i in g["items"]]
@@ -50,7 +120,7 @@ def find_new(series: Series | Sequence[Series], data, fetch: Callable[[str], str
     found: list[tuple[Series, str, eurocontrol.ListingEntry]] = []
     seen: set[str] = set()
     for source in dict.fromkeys(r.source for r in rows):
-        for entry in eurocontrol.parse_listing(fetch(eurocontrol.listing_url(source))):
+        for entry in listing(source):
             if entry.url in known or entry.url in seen:
                 continue
             for row in rows:
@@ -100,51 +170,55 @@ def _with_image(item: dict, image: str) -> dict:
     return out
 
 
-def _memoized(fetch: Callable[[str], str]) -> Callable[[str], str]:
-    cache: dict[str, str] = {}
+def memoized(fn):
+    """`fn` with its result cached per (string) argument."""
+    cache: dict = {}
 
-    def cached(url: str) -> str:
-        if url not in cache:
-            cache[url] = fetch(url)
-        return cache[url]
+    def cached(arg):
+        if arg not in cache:
+            cache[arg] = fn(arg)
+        return cache[arg]
 
     return cached
 
 
-def _drifted_sources(sources, fetch: Callable[[str], str]) -> set[str]:
-    """Sources whose listing parses but where no entry matches any series row using it.
+def _drifted_sources(sources, listing: Listing) -> set[str]:
+    """Sources whose listing has entries but none matches any series row using it.
 
     Known entries count as matches, and so do rows of other data files sharing the
     source, so this only fires when the site's wording no longer fits the patterns.
+    An empty listing is not drift: sitemap discovery only looks at recent publications.
     """
     drifted = set()
     for source in sources:
         try:
-            entries = eurocontrol.parse_listing(fetch(eurocontrol.listing_url(source)))
+            entries = listing(source)
         except Exception:
             continue  # reported by find_new for the series using this source
         rows = [s for s in SERIES if s.source == source]
-        if not any(render_title(row, e, []) is not None for e in entries for row in rows):
+        if entries and not any(render_title(row, e, []) is not None for e in entries for row in rows):
             drifted.add(source)
     return drifted
 
 
 def run(repo_root: Path, fetch=eurocontrol.fetch, dry_run: bool = False, max_new: int = 5,
-        only: set[str] | None = None, fetch_image=eurocontrol.fetch_image) -> list[SeriesResult]:
-    fetch = _memoized(fetch)  # each listing is fetched at most once per run
+        only: set[str] | None = None, fetch_image=eurocontrol.fetch_image,
+        listing: Listing | None = None) -> list[SeriesResult]:
+    fetch = memoized(fetch)  # each page is fetched at most once per run
+    listing = memoized(listing or make_listing(fetch))  # and each source listed at most once
     groups: dict[str, list[Series]] = {}
     for s in SERIES:
         if only is None or s.key in only:
             groups.setdefault(s.key, []).append(s)
 
-    drifted = _drifted_sources(dict.fromkeys(s.source for rows in groups.values() for s in rows), fetch)
+    drifted = _drifted_sources(dict.fromkeys(s.source for rows in groups.values() for s in rows), listing)
 
     results: list[SeriesResult] = []
     for key, rows in groups.items():
         try:
             path = repo_root / "data" / f"{key}.yml"
             data = store.load(path)
-            result = find_new(rows, data, fetch, max_new)
+            result = find_new(rows, data, fetch, max_new, listing)
             # Writing re-serialises the whole file; refuse if that would change existing lines.
             if result.added and not store.roundtrips(path):
                 raise ValueError(f"{path.name} does not round-trip byte-identically through the "
@@ -184,10 +258,10 @@ def run(repo_root: Path, fetch=eurocontrol.fetch, dry_run: bool = False, max_new
     return results
 
 
-def report_unmatched(fetch: Callable[[str], str], repo_root: Path = REPO_ROOT) -> list[eurocontrol.ListingEntry]:
+def report_unmatched(listing: Listing, repo_root: Path = REPO_ROOT) -> list[eurocontrol.ListingEntry]:
     """STATFOR listing entries whose URL is in none of the pub_statfor_*.yml files."""
     known: set[str] = set()
     for name in STATFOR_FILES:
         known |= store.known_urls(store.load(repo_root / "data" / f"{name}.yml"))
-    entries = eurocontrol.parse_listing(fetch(eurocontrol.listing_url(STATFOR_SOURCE)))
+    entries = listing(STATFOR_SOURCE)
     return [e for e in entries if e.url not in known]

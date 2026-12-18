@@ -1,6 +1,8 @@
-"""Fetch and parse eurocontrol.int library listings and publication pages."""
+"""Fetch and parse eurocontrol.int sitemaps, library listings and publication pages."""
 import datetime
+import re
 import time
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from urllib.parse import quote_plus, urljoin, urlsplit
 from zoneinfo import ZoneInfo
@@ -9,6 +11,8 @@ import requests
 from bs4 import BeautifulSoup
 
 BASE = "https://www.eurocontrol.int"
+SITEMAP_URL = f"{BASE}/sitemap.xml"
+SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 USER_AGENT = "aiu-portal-pubsync (+https://ansperformance.eu)"
 TIMEOUT = 30
 ATTEMPTS = 3
@@ -25,10 +29,20 @@ class ListingParseError(Exception):
     pass
 
 
+class ChallengeError(Exception):
+    """The site answered with a Cloudflare bot challenge instead of the page."""
+
+
 @dataclass(frozen=True)
 class ListingEntry:
     url: str
     title: str
+
+
+@dataclass(frozen=True)
+class SitemapEntry:
+    url: str
+    lastmod: datetime.datetime | None
 
 
 @dataclass(frozen=True)
@@ -38,6 +52,8 @@ class Publication:
     published: datetime.date
     description: str | None
     image_url: str | None
+    heading: str = ""  # the page's <h1>, worded as on library listings (og:title can be shorter)
+    products: frozenset[str] = frozenset()  # ids of the "Product type" links, e.g. {"805"}
 
 
 def normalize_url(url: str) -> str:
@@ -60,6 +76,9 @@ def _get(url: str, **kwargs) -> requests.Response:
         _last_request = time.monotonic()
         try:
             resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT, **kwargs)
+            if resp.headers.get("cf-mitigated") == "challenge":
+                # Not a RequestException, so it is not retried: asking again gets the same answer.
+                raise ChallengeError(f"blocked by a Cloudflare bot challenge: {url}")
             resp.raise_for_status()
             return resp
         except requests.RequestException:
@@ -139,6 +158,28 @@ def parse_listing(html: str) -> list[ListingEntry]:
     return entries
 
 
+def parse_sitemap(xml: str) -> tuple[list[str], list[SitemapEntry]]:
+    """Child sitemap URLs of a sitemap index, and page entries of a URL set."""
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError as e:
+        raise ListingParseError(f"sitemap is not XML: {e}") from None
+    if root.tag == f"{SITEMAP_NS}sitemapindex":
+        return [loc.text.strip() for loc in root.iter(f"{SITEMAP_NS}loc") if loc.text], []
+    if root.tag != f"{SITEMAP_NS}urlset":
+        raise ListingParseError(f"unexpected sitemap root element {root.tag!r}")
+    entries = []
+    for url in root.iter(f"{SITEMAP_NS}url"):
+        loc = (url.findtext(f"{SITEMAP_NS}loc") or "").strip()
+        lastmod = (url.findtext(f"{SITEMAP_NS}lastmod") or "").strip()
+        if loc:
+            entries.append(SitemapEntry(loc, datetime.datetime.fromisoformat(lastmod) if lastmod else None))
+    return [], entries
+
+
+PRODUCT_RE = re.compile(r"product%3A(\d+)")
+
+
 def _meta(soup: BeautifulSoup, prop: str) -> str | None:
     tag = soup.find("meta", attrs={"property": prop})
     content = tag.get("content", "").strip() if tag else ""
@@ -151,12 +192,17 @@ def parse_publication(html: str, url: str) -> Publication:
     if time_tag is None:
         raise ValueError(f"no publication date found in {url}")
     stamp = datetime.datetime.fromisoformat(time_tag["datetime"].replace("Z", "+00:00"))
+    h1 = soup.find("h1")
+    products = frozenset(m.group(1) for a in soup.select(".field--name-field-product a[href]")
+                         if (m := PRODUCT_RE.search(a["href"])))
     return Publication(
         url=url,
         title=_meta(soup, "og:title") or "",
         published=stamp.astimezone(BRUSSELS).date(),
         description=_meta(soup, "og:description"),
         image_url=_meta(soup, "og:image"),
+        heading=" ".join(h1.get_text(" ").split()) if h1 else "",
+        products=products,
     )
 
 
